@@ -1,0 +1,2934 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>STUCO_TSEC</title>
+<meta name="description" content="Modern responsive landing page with video hero, glass navbar, parallax, and animations." />
+<link rel="icon" type="image/png" href="SHAZAMSponsor/tsec-logo.png" />
+
+    <style>
+:root{
+  /* Color system: 1 primary + neutrals + 1 accent (≤5 total) */
+  --clr-bg: #0a0f14;          /* near-black navy */
+  --clr-fg: #e8f0f2;          /* soft white */
+  --clr-muted: #9fb0b7;       /* neutral for secondary text */
+  --clr-primary: #17c59d;     /* TSEC green/teal accent */
+  --clr-overlay: rgba(10,15,20,.55);
+  /* Gallery specific variables */
+  --foreground: #e8f0f2;
+  --background: #0a0f14;
+  --card: rgba(255,255,255,0.04);
+  --border: rgba(255,255,255,0.1);
+  --muted-foreground: #9fb0b7;
+  }
+  /* Shazam Loader Styles */
+  .shazam-loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #0f1419;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 1;
+  transition: opacity 1s ease-out;
+  }
+  .shazam-loader.hidden {
+  opacity: 0;
+  pointer-events: none;
+  }
+  .loading-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  }
+  .background-particles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  }
+  .particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background-color: #00D4AA;
+  border-radius: 50%;
+  opacity: 0.3;
+  animation: pulse 3s ease-in-out infinite;
+  }
+  .main-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  }
+  .logo-container {
+  position: relative;
+  width: 320px;
+  height: 320px;
+  }
+  @media (min-width: 768px) {
+  .logo-container {
+  width: 384px;
+  height: 384px;
+  }
+  }
+  .logo-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  }
+  .logo-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 20px rgba(0, 212, 170, 0.3));
+  }
+  .clock-hand-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.1s ease-out;
+  }
+  .clock-hand {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 50%;
+  background-color: #00D4AA;
+  opacity: 0.8;
+  transform-origin: bottom center;
+  margin-left: -1px;
+  }
+  .progress-section {
+  margin-top: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  }
+  .progress-bar-container {
+  width: 256px;
+  height: 4px;
+  background-color: #374151;
+  border-radius: 9999px;
+  overflow: hidden;
+  }
+  .progress-bar {
+  height: 100%;
+  background: linear-gradient(to right, #00D4AA, #00b894);
+  transition: width 0.1s ease-out;
+  width: 0%;
+  }
+  .progress-percentage {
+  color: #00D4AA;
+  font-family: 'Courier New', monospace;
+  font-size: 18px;
+  }
+  .loading-text {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  }
+  .completion-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #0f1419;
+  opacity: 0;
+  transition: opacity 1s ease-out;
+  pointer-events: none;
+  }
+  .completion-overlay.active {
+  opacity: 1;
+  }
+  @keyframes pulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.8; }
+  }
+  /* Reset + base */
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  html{scroll-behavior:smooth}
+  body{
+  margin:0;
+  background:var(--clr-bg);
+  color:var(--clr-fg);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+  line-height:1.6;
+  overflow-x:hidden;
+  }
+  /* Utilities */
+  .container{width:min(1200px, 92vw); margin-inline:auto}
+  .sr-only{
+  position:absolute!important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
+  }
+  .btn{
+  display:inline-block; padding:.6rem 1rem; border-radius:999px; border:1px solid color-mix(in oklab, var(--clr-primary), white 30%);
+  color:var(--clr-fg); text-decoration:none; letter-spacing:.3px;
+  background:color-mix(in oklab, var(--clr-primary), black 80%);
+  box-shadow:0 0 0 rgba(23,197,157,0);
+  transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+  }
+  .btn:hover{
+  transform:translateY(-1px);
+  background:color-mix(in oklab, var(--clr-primary), black 70%);
+  box-shadow:0 0 18px rgba(23,197,157,.35), inset 0 0 12px rgba(23,197,157,.25);
+  }
+  /* Glass / Navbar */
+  .navbar{
+  position:fixed; inset-inline:0; top:0; z-index:50;
+  backdrop-filter:saturate(120%) blur(8px);
+  background:rgba(0,0,0,0.1);
+  border-bottom:1px solid rgba(255,255,257,.06);
+  transition: background .25s ease, border-color .25s ease, box-shadow .25s ease;
+  }
+  .navbar.scrolled{
+  background:rgba(0,0,0,0.2);
+  border-color:rgba(255,255,257,.1);
+  box-shadow:0 6px 18px rgba(0,0,0,.35);
+  }
+  .nav-inner{
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+  padding:10px 8px;
+  }
+  .brand{
+  display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--clr-fg);
+  }
+  .brand img{
+  height:44px; width:auto; display:block; object-fit:contain; filter:drop-shadow(0 0 10px rgba(23,197,157,.2));
+  }
+  .brand span{
+  font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  font-weight:600; letter-spacing:.4px;
+  }
+  .nav-links{
+  display:flex; align-items:center; gap:28px; list-style:none; margin:0 12px 0 0; padding:0;
+  }
+  .nav-links a{
+  position:relative; text-decoration:none; color:var(--clr-fg); font-weight:500; letter-spacing:.3px;
+  text-shadow: 0 0 0 rgba(23,197,157,0);
+  transition: color .2s ease, text-shadow .2s ease;
+  }
+  .nav-links a::after{
+  content:""; position:absolute; left:0; right:0; bottom:-8px; height:2px; border-radius:2px;
+  transform:scaleX(0); transform-origin:left;
+  background:linear-gradient(90deg, rgba(23,197,157,.0), var(--clr-primary), rgba(23,197,157,.0));
+  transition:transform .25s ease;
+  }
+  .nav-links a:hover{
+  color:#ffffff;
+  text-shadow:0 0 10px rgba(23,197,157,.35);
+  }
+  .nav-links a:hover::after{ transform:scaleX(1) }
+  .nav-cta{
+  margin-left:6px;
+  }
+  /* Mobile menu */
+  .hamburger{
+  display:none; width:40px; height:40px; border:1px solid rgba(255,255,257,.18); border-radius:8px;
+  background:rgba(255,255,257,.04); color:var(--clr-fg);
+  }
+  .hamburger:focus-visible{ outline:2px solid var(--clr-primary) }
+  .mobile-overlay{
+  position:fixed; inset:0; z-index:40; display:grid; place-items:center;
+  background:linear-gradient(180deg, rgba(5,8,11,.92), rgba(5,8,11,.88));
+  opacity:0; visibility:hidden; transition:opacity .25s ease, visibility .25s ease;
+  }
+  .mobile-overlay.open{ opacity:1; visibility:visible }
+  .mobile-menu{
+  display:grid; gap:14px; text-align:center;
+  }
+  .mobile-menu a{
+  font-size:clamp(1.2rem, 2.5vw, 1.6rem); padding:.6rem 1rem; text-decoration:none; color:var(--clr-fg);
+  border-radius:10px; transition: background .2s ease, color .2s ease, box-shadow .2s ease;
+  }
+  .mobile-menu a:hover{
+  background:rgba(255,255,257,.06);
+  box-shadow:0 0 14px rgba(23,197,157,.25) inset, 0 0 14px rgba(23,197,157,.15);
+  }
+  /* Hero with background video + parallax layers */
+  .hero{
+  position:relative; min-height:100svh; display:grid; place-items:center; overflow:hidden;
+  }
+  .hero video{
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center;
+  /* remove dimming to keep video clear */
+  filter:none;
+  z-index:-2;
+  }
+  .hero::after{
+  /* remove vignette overlay for a clear video */
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:none;
+  pointer-events:none;
+  }
+  .hero-content{
+  text-align:center; padding: clamp(1rem, 2vw, 2rem);
+  }
+  .eyebrow{
+  color:var(--clr-muted); text-transform:uppercase; letter-spacing:.35em; font-size:.85rem;
+  }
+  .title{
+  margin:.4rem 0 1rem; line-height:1.15; letter-spacing:.4px;
+  font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  font-size: clamp(2rem, 6.8vw, 4.25rem); font-weight:800;
+  text-shadow: 0 0 24px rgba(23,197,157,.22);
+  }
+  .subtitle{
+  font-size: clamp(.95rem, 1.5vw, 1.125rem); color:var(--clr-muted); max-width: 60ch; margin-inline:auto;
+  }
+  .cta-row{ display:flex; gap:14px; justify-content:center; margin-top:1.4rem }
+  /* Sections */
+  section.section{
+  position:relative; padding: min(18vh, 8rem) 0; background: transparent;
+  }
+  /* Override section background for contact page */
+  section.section.contact-page {
+  background: none !important;
+  padding: 0 !important;
+  }
+  .section .container{ display:grid; gap:20px }
+  .kicker{ color:var(--clr-primary); letter-spacing:.25em; text-transform:uppercase; font-weight:700 }
+  h2{ font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif; font-size:clamp(1.6rem, 3.5vw, 2.2rem); margin:.25rem 0 .5rem }
+  p.lead{ color:var(--clr-muted); max-width: 70ch }
+  /* About Us Section Styles */
+  .about-hero-section {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  width: 100vw;
+  margin-left: calc(-50vw + 50%);
+  margin-right: calc(-50vw + 50%);
+  }
+  .about-hero-background {
+  position: absolute;
+  inset: 0;
+  background-image: url('About_Us/generated_images/3.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  }
+  .about-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  }
+  .about-hero-content {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  padding: 2rem;
+  max-width: 65%;
+  margin: 0 auto;
+  background-color: rgba(0,0,0,0.2);
+  backdrop-filter: blur(4px);
+  border-radius: 0.5rem;
+  border: 1px solid rgba(255,255,255,0.1);
+  }
+  .about-hero-text {
+  margin-bottom: 1.5rem;
+  }
+  .about-label {
+  font-size: clamp(2rem, 4vw, 2.5rem);
+  color: var(--clr-fg);
+  margin-bottom: 0.5rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 800;
+  text-align: center;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+  font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  }
+  .about-main-heading {
+  font-size: clamp(1.8rem, 3.5vw, 2.2rem);
+  font-weight: 700;
+  color: var(--clr-fg);
+  margin-bottom: 1rem;
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+  font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  }
+  .about-description, .about-empowered-description {
+  font-size: clamp(1rem, 1.8vw, 1.125rem);
+  color: var(--clr-fg);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+  font-weight: 400;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+  max-width: 70ch;
+  margin-left: auto;
+  margin-right: auto;
+  }
+  .about-empowered-heading {
+  font-size: clamp(1.5rem, 3vw, 1.8rem);
+  font-weight: 700;
+  color: var(--clr-fg);
+  margin-bottom: 1rem;
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+  font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  }
+  .highlight {
+  font-weight: 600;
+  color: var(--clr-primary);
+  text-shadow: 0 0 8px rgba(23,197,157,0.3);
+  }
+  @media (max-width: 767px) {
+  .about-hero-content {
+  max-width: 90%;
+  padding: 1.5rem;
+  }
+  }
+  @media (min-width: 1024px) {
+  .about-hero-content {
+  max-width: 60%;
+  }
+  }
+  /* Gallery Section Styles */
+  .gallery-section {
+  position: relative;
+  padding: 5rem 0 min(18vh, 8rem) 0;
+  background-image: url('gallery-improvements/GalleryIMG/5.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  overflow: hidden;
+  }
+  /* Reduce repaint cost while overlay is open */
+  body.overlay-open .gallery-section {
+  background-attachment: scroll;
+  }
+  .gallery-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 1;
+  }
+  .gallery-main {
+  position: relative;
+  z-index: 2;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  }
+  /* Events Section Styles */
+  .events-section {
+  position: relative;
+  padding: 2rem 0 min(18vh, 8rem) 0;
+  background-image: url('final-events_html/images/1.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  overflow: hidden;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  }
+  .events-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 0;
+  }
+  .events-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  height: 100%;
+  margin-top: 0;
+  position: relative;
+  z-index: 1;
+  }
+  .events-header {
+  text-align: center;
+  padding: 0.5rem 0;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  }
+  .events-header h1 {
+  font-size: 3rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+  text-wrap: balance;
+  color: var(--foreground);
+  }
+  .events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 1rem 2rem;
+  justify-items: center;
+  position: relative;
+  z-index: 1;
+  }
+  .event-card {
+  background: rgba(18, 20, 38, 0.7);
+  backdrop-filter: blur(8px);
+  color: var(--card-foreground);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  border-radius: 0.75rem;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  padding: 1.5rem 0;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  width: 100%;
+  max-width: 350px;
+  min-height: 450px;
+  text-align: left;
+  transform: scale(1);
+  transform-origin: center;
+  will-change: transform, box-shadow, border;
+  opacity: 1;
+  }
+  .event-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  }
+  .card-image-container {
+  position: relative;
+  overflow: hidden;
+  padding: 0.75rem 0.75rem 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 180px;
+  transition: all 0.3s ease;
+  margin-top: -1.5rem;
+  }
+  .card-image {
+  width: calc(100% - 0.5rem);
+  height: 160px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 0.5rem;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+  }
+  .event-card:hover .card-image {
+  transform: scale(1.08);
+  border-radius: 0.75rem;
+  }
+  .event-image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  }
+  .event-card:hover .event-image-overlay {
+  opacity: 1;
+  }
+  .card-header {
+  padding: 0 1.5rem 0;
+  margin-bottom: 0;
+  margin-top: 0.1rem;
+  }
+  .card-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--card-foreground);
+  transition: color 0.3s ease;
+  line-height: 1.1;
+  margin: 0;
+  }
+  .event-card:hover .card-title {
+  color: var(--primary);
+  }
+  .card-content {
+  padding: 0 1.5rem;
+  margin-top: -0.5rem;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  }
+  .card-description {
+  color: var(--muted-foreground);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  margin-bottom: 0.75rem;
+  }
+  .card-footer {
+  padding: 0 1.5rem 0.5rem;
+  margin-top: auto;
+  }
+  .know-more-btn {
+  background: #3b82f6;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 100%;
+  }
+  .contact-submit-btn:hover {
+  background: #ea580c;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(251, 146, 60, 0.4);
+  }
+  .contact-submit-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+  }
+  .animate-spin {
+  animation: spin 1s linear infinite;
+  }
+  @keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+  }
+  .success-message {
+  background: #10b981;
+  color: white;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  margin-top: 1rem;
+  text-align: center;
+  display: none;
+  animation: slideIn 0.3s ease-out;
+  }
+  .error-message {
+  background: #ef4444;
+  color: white;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  margin-top: 1rem;
+  text-align: center;
+  display: none;
+  animation: slideIn 0.3s ease-out;
+  }
+  @keyframes slideIn {
+  from {
+  opacity: 0;
+  transform: translateY(-10px);
+  }
+  to {
+  opacity: 1;
+  transform: translateY(0);
+  }
+  }
+  .know-more-btn:hover {
+  background: #2563eb;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+  }
+  /* Modal styles */
+  .modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  }
+  .modal-backdrop.visible {
+  opacity: 1;
+  visibility: visible;
+  }
+  .modal-content {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  width: 100%;
+  max-width: 72rem;
+  max-height: 90vh;
+  overflow: hidden;
+  transform: scale(0.95);
+  transition: transform 0.3s ease;
+  }
+  .modal-backdrop.visible .modal-content {
+  transform: scale(1);
+  }
+  .modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  .modal-title {
+  font-size: 1.875rem;
+  font-weight: bold;
+  color: var(--foreground);
+  }
+  .view-page-btn {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-right: 1rem;
+  }
+  .view-page-btn:hover {
+  transform: scale(1.1) translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  }
+  .close-btn {
+  background: transparent;
+  border: none;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 0.375rem;
+  transition: color 0.3s ease;
+  }
+  .close-btn:hover {
+  color: var(--foreground);
+  }
+  .modal-body {
+  padding: 1.5rem;
+  overflow-y: auto;
+  }
+  /* Carousel styles */
+  .carousel-container {
+  position: relative;
+  }
+  .carousel-wrapper {
+  overflow: hidden;
+  border-radius: 0.75rem;
+  }
+  .carousel-track {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+  }
+  .carousel-slide {
+  width: 100%;
+  flex-shrink: 0;
+  }
+  /* Sub-event card styles */
+  .sub-event-card {
+  background: rgba(18, 20, 38, 0.6);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 0.75rem;
+  min-height: 25rem;
+  }
+  .sub-event-header {
+  text-align: center;
+  padding: 1.5rem 1.5rem 1rem;
+  }
+  .sub-event-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--card-foreground);
+  margin-bottom: 0.5rem;
+  }
+  .sub-event-tagline {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  background: rgba(255, 193, 7, 0.2);
+  color: var(--accent-foreground);
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-top: 1rem;
+  }
+  .sub-event-content {
+  padding: 0 1.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  }
+  .sub-event-description {
+  color: var(--muted-foreground);
+  line-height: 1.625;
+  text-align: center;
+  }
+  .view-details-btn {
+  background: linear-gradient(to right, var(--accent), var(--primary));
+  color: var(--accent-foreground);
+  border: none;
+  padding: 0.5rem 1.5rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  align-self: center;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  }
+  .view-details-btn:hover {
+  transform: scale(1.05);
+  }
+  /* Navigation arrows */
+  .nav-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--foreground);
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s ease;
+  }
+  .nav-arrow:hover {
+  background: rgba(255, 255, 255, 0.2);
+  }
+  .nav-arrow.prev {
+  left: 1rem;
+  }
+  .nav-arrow.next {
+  right: 1rem;
+  }
+  /* Dots indicator */
+  .dots-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.5rem;
+  gap: 0.5rem;
+  }
+  .dot {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  }
+  .dot.active {
+  background: var(--primary);
+  transform: scale(1.25);
+  }
+  .dot:hover {
+  background: rgba(255, 255, 255, 0.6);
+  }
+  /* Details modal */
+  .details-modal-content {
+  max-width: 32rem;
+  }
+  .details-content {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 0.5rem;
+  padding: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  max-height: 15rem;
+  overflow-y: auto;
+  }
+  .details-text {
+  color: var(--card-foreground);
+  line-height: 1.6;
+  white-space: pre-line;
+  }
+  /* Event card scroll animations */
+  .event-card.scroll-fade-scale {
+  opacity: 0;
+  transform: scale(0.9) translateY(40px);
+  }
+  .event-card.scroll-fade-scale.revealed {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  }
+  .event-card.scroll-slide-up {
+  opacity: 0;
+  transform: translateY(80px);
+  }
+  .event-card.scroll-slide-up.revealed {
+  opacity: 1;
+  transform: translateY(0);
+  }
+  .event-card.scroll-rotate-in {
+  opacity: 0;
+  transform: rotate(-5deg) scale(0.95);
+  }
+  .event-card.scroll-rotate-in.revealed {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+  }
+  /* Responsive design */
+  @media (max-width: 768px) {
+  .events-header h1 {
+  font-size: 2rem;
+  }
+  .contact-header h1 {
+  font-size: 2rem;
+  }
+  .events-grid {
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  }
+  .modal-content {
+  margin: 1rem;
+  max-width: calc(100vw - 2rem);
+  }
+  .nav-arrow {
+  width: 2.5rem;
+  height: 2.5rem;
+  }
+  .nav-arrow.prev {
+  left: 0.5rem;
+  }
+  .nav-arrow.next {
+  right: 0.5rem;
+  }
+  }
+  @media (min-width: 768px) {
+  .gallery-main {
+  padding: 0 1.5rem;
+  }
+  }
+  @media (min-width: 1024px) {
+  .gallery-main {
+  padding: 0 2rem;
+  }
+  }
+  .gallery-heading-container {
+  margin-bottom: 1rem;
+  }
+  .gallery-heading {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 800;
+  text-align: center;
+  letter-spacing: 0.1em;
+  color: var(--clr-fg);
+  font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+  }
+  .gallery-container {
+  position: relative;
+  display: flex;
+  gap: 0.75rem;
+  align-items: stretch;
+  max-width: 90%;
+  margin: 0 auto;
+  }
+  @media (min-width: 768px) {
+  .gallery-container {
+  gap: 1rem;
+  max-width: 85%;
+  }
+  }
+  @media (min-width: 1024px) {
+  .gallery-container {
+  max-width: 80%;
+  }
+  }
+  .gallery-slice {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 0.375rem;
+  border: 1px solid var(--border);
+  background-color: var(--card);
+  flex: 1;
+  flex-basis: 0;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px var(--border);
+  transition: flex 500ms ease-out, transform 500ms ease-out;
+  opacity: 0;
+  transform: translateY(1.5rem);
+  max-width: 800px;
+  height: 65vh;
+  }
+  .gallery-slice.mounted {
+  opacity: 1;
+  transform: translateY(0);
+  }
+  .gallery-slice-image {
+  height: 100%;
+  width: 100%;
+  max-width: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 500ms ease-out;
+  will-change: transform;
+  }
+  @media (min-width: 768px) {
+  .gallery-slice {
+  height: 60vh;
+  max-width: 750px;
+  }
+  }
+  @media (min-width: 1024px) {
+  .gallery-slice {
+  height: 68vh;
+  max-width: 800px;
+  }
+  }
+  .gallery-slice:hover .gallery-slice-image {
+  transform: scale(1.03);
+  }
+  .gallery-slice-overlay {
+  position: absolute;
+  inset: 0;
+  background-color: var(--foreground);
+  opacity: 0.05;
+  pointer-events: none;
+  }
+  .gallery-slice-label {
+  display: none;
+  }
+  .vertical-hover-label {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 1.5rem;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  }
+  .vertical-hover-label span {
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 1;
+  color: var(--foreground);
+  filter: drop-shadow(0 0 14px rgba(0, 0, 0, 0.45));
+  opacity: 0;
+  transform: translateY(2rem);
+  transition: opacity 500ms ease-out, transform 500ms ease-out;
+  font-size: 1.875rem;
+  letter-spacing: 0.35em;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  }
+  @media (min-width: 768px) {
+  .vertical-hover-label span {
+  font-size: 2.25rem;
+  }
+  }
+  @media (min-width: 1024px) {
+  .vertical-hover-label span {
+  font-size: 3rem;
+  }
+  }
+  /* Contact Us Page Styles */
+  section#contact.contact-page {
+  min-height: 100vh !important;
+  position: relative;
+  overflow: hidden;
+  background: url('./contactUs/contactIMG/7.jpg') center/cover no-repeat fixed #0a0f14 !important;
+  padding: 2rem 0 1.5rem 0 !important;
+  }
+  .contact-page * {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  line-height: 1.6;
+  }
+  .contact-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(0.5px);
+  }
+  .contact-container {
+  position: relative;
+  z-index: 10;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  }
+  .contact-header {
+  text-align: center;
+  margin-bottom: 1rem;
+  }
+  .contact-header-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  }
+  .contact-header h1 {
+  font-size: 3rem;
+  font-weight: bold;
+  color: white;
+  text-wrap: balance;
+  }
+  .contact-sparkle {
+  width: 2rem;
+  height: 2rem;
+  color: #fb923c;
+  animation: contact-pulse 2s infinite;
+  }
+  .contact-sparkle:nth-child(3) {
+  color: #ef4444;
+  animation-delay: 0.5s;
+  }
+  .contact-header p {
+  font-size: 1.25rem;
+  color: white;
+  max-width: 48rem;
+  margin: 0 auto;
+  font-weight: 500;
+  text-wrap: pretty;
+  }
+  @keyframes contact-pulse {
+  0%, 100% {
+  opacity: 1;
+  }
+  50% {
+  opacity: 0.5;
+  }
+  }
+  .contact-main-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4rem;
+  align-items: start;
+  margin-bottom: 6rem;
+  }
+  @media (min-width: 1024px) {
+  .contact-main-grid {
+  grid-template-columns: 1fr 1fr;
+  }
+  }
+  .contact-form {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  border: 2px solid #fed7aa;
+  border-radius: 1rem;
+  padding: 2rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  }
+  .contact-form-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  }
+  .contact-form-icon {
+  width: 3rem;
+  height: 3rem;
+  background: #fed7aa;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  }
+  .contact-form-header h2 {
+  font-size: 1.875rem;
+  font-weight: bold;
+  color: #111827;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  }
+  .contact-form-group {
+  margin-bottom: 1.5rem;
+  }
+  .contact-form-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  }
+  @media (min-width: 768px) {
+  .contact-form-row {
+  grid-template-columns: 1fr 1fr;
+  }
+  }
+  .contact-form-group label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #1f2937;
+  margin-bottom: 0.5rem;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  }
+  .contact-form-group input,
+  .contact-form-group textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 2px solid #fed7aa;
+  border-radius: 0.5rem;
+  background: rgba(255, 255, 255, 0.8);
+  transition: border-color 0.3s ease;
+  font-size: 1rem;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  color: #333;
+  }
+  .contact-form-group input:focus,
+  .contact-form-group textarea:focus {
+  outline: none;
+  border-color: #f97316;
+  }
+  .contact-form-group textarea {
+  resize: none;
+  min-height: 150px;
+  }
+  .contact-submit-btn {
+  width: 100%;
+  padding: 0.75rem 1.5rem;
+  background: linear-gradient(to right, #f97316, #ef4444);
+  color: white;
+  border: none;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  }
+  .contact-submit-btn:hover {
+  background: linear-gradient(to right, #ea580c, #dc2626);
+  transform: scale(1.05);
+  }
+  .contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  }
+  .contact-info h2 {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: white;
+  margin-bottom: 1.5rem;
+  text-wrap: balance;
+  }
+  .contact-info > p {
+  font-size: 1.125rem;
+  color: white;
+  font-weight: 500;
+  text-wrap: pretty;
+  }
+  .contact-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  }
+  .contact-card {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(8px);
+  border: 1px solid #fed7aa;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+  }
+  .contact-card:hover {
+  border-color: #f97316;
+  box-shadow: 0 10px 25px -3px rgba(0, 0, 0, 0.1);
+  }
+  .contact-card:nth-child(2) {
+  border-color: #fecaca;
+  }
+  .contact-card:nth-child(2):hover {
+  border-color: #ef4444;
+  }
+  .contact-card-content {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  }
+  .contact-card-icon {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  }
+  .contact-card-icon.email {
+  background: #fed7aa;
+  color: #ea580c;
+  }
+  .contact-card-icon.location {
+  background: #fecaca;
+  color: #dc2626;
+  }
+  .contact-card-text h3 {
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 0.25rem;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  }
+  .contact-card-text p {
+  color: #374151;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  }
+  .contact-connect-section {
+  text-align: center;
+  margin-top: 6rem;
+  }
+  .contact-connect-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  }
+  @media (min-width: 768px) {
+  .contact-connect-content {
+  flex-direction: row;
+  gap: 3rem;
+  }
+  }
+  .contact-connect-title {
+  font-size: clamp(1.875rem, 5vw, 2.5rem);
+  font-weight: bold;
+  background: linear-gradient(to right, #f97316, #eab308, #ef4444);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-wrap: balance;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  }
+  .contact-social-icons {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  }
+  .contact-social-link {
+  position: relative;
+  display: block;
+  }
+  .contact-social-icon {
+  width: 4rem;
+  height: 4rem;
+  border-radius: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  }
+  .contact-social-icon.linkedin {
+  background: linear-gradient(135deg, #0077B5, #0e4e73);
+  color: white;
+  }
+  .contact-social-icon.instagram {
+  background: linear-gradient(135deg, #833AB4, #C13584, #E1306C, #F77737);
+  color: white;
+  }
+  .contact-social-link:hover .contact-social-icon {
+  transform: scale(1.1) rotate(3deg);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  }
+  .contact-social-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: 1rem;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  filter: blur(1rem);
+  }
+  .contact-social-glow.linkedin {
+  background: linear-gradient(135deg, #f97316, #ea580c);
+  }
+  .contact-social-glow.instagram {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  }
+  .contact-social-link:hover .contact-social-glow {
+  opacity: 0.2;
+  }
+  /* Contact Icons */
+  .contact-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: currentColor;
+  }
+  .contact-icon-lg {
+  width: 2rem;
+  height: 2rem;
+  }
+  .gallery-slice:hover .vertical-hover-label span {
+  opacity: 1;
+  transform: translateY(0);
+  }
+  .skeleton {
+  position: absolute;
+  inset: 0;
+  background-color: var(--card);
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  @keyframes pulse {
+  0%, 100% {
+  opacity: 1;
+  }
+  50% {
+  opacity: 0.5;
+  }
+  }
+  .skeleton-shine {
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(to right, transparent, var(--foreground, rgba(255, 255, 255, 0.1)), transparent);
+  animation: sweep 1.4s ease-in-out infinite;
+  pointer-events: none;
+  }
+  @keyframes sweep {
+  0% {
+  transform: translateX(-100%);
+  }
+  100% {
+  transform: translateX(100%);
+  }
+  }
+  .load-mask {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background-color: var(--background);
+  animation: slideUpOut 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  pointer-events: none;
+  }
+  .highlight-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  height: 0.375rem;
+  background-color: rgba(255, 255, 255, 0.6);
+  mix-blend-mode: overlay;
+  animation: barRide 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  pointer-events: none;
+  }
+  @keyframes slideUpOut {
+  0% { transform: translateY(0%); }
+  100% { transform: translateY(-101%); }
+  }
+  @keyframes barRide {
+  0% { transform: translateY(0%); top: 0; opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(-101%); top: 0; opacity: 0; }
+  }
+  .gallery-heading {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 800;
+  text-align: center;
+  letter-spacing: 0.1em;
+  color: var(--clr-fg);
+  font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+  }
+  /* Image overlay */
+  .image-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  }
+  .overlay-backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.8);
+  transition: opacity 500ms ease-out;
+  opacity: 0;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+  }
+  .image-overlay.active .overlay-backdrop {
+  opacity: 1;
+  }
+  .overlay-content {
+  position: relative;
+  width: 95%;
+  max-width: 1200px;
+  height: auto;
+  max-height: 90vh;
+  z-index: 51;
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+  transform: scale(0.9);
+  border-radius: 8px;
+  overflow: hidden;
+  }
+  .image-overlay.active .overlay-content {
+  transform: scale(1);
+  }
+  .overlay-image {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  max-height: 90vh;
+  min-height: 60vh;
+  will-change: opacity, transform;
+  }
+  .overlay-title-container {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 1.5rem;
+  display: flex;
+  justify-content: center;
+  }
+  .overlay-title {
+  border-radius: 0.25rem;
+  padding: 0.25rem 1rem;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: white;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5));
+  }
+  @media (min-width: 768px) {
+  .overlay-title {
+  font-size: 1.5rem;
+  }
+  }
+  .overlay-text-container {
+  position: absolute;
+  left: 50%;
+  top: 1.5rem;
+  transform: translateX(-50%);
+  z-index: 52;
+  }
+  .overlay-text {
+  font-size: 2rem;
+  font-weight: 900;
+  color: white;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+  letter-spacing: 0.1em;
+  text-align: center;
+  }
+  @media (min-width: 768px) {
+  .overlay-text {
+  font-size: 2.5rem;
+  }
+  }
+  .view-gallery-container {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 52;
+  }
+  .view-gallery-button {
+  background-color: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  color: white;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: all 200ms;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  }
+  .view-gallery-button:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-1px);
+  }
+  .overlay-close-button-container {
+  position: absolute;
+  right: 1.5rem;
+  top: 1.5rem;
+  z-index: 52;
+  display: none;
+  }
+  .overlay-close-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  background-color: rgba(255, 255, 255, 0.9);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #000;
+  backdrop-filter: blur(4px);
+  transition: all 200ms;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  }
+  .overlay-close-button:hover {
+  background-color: rgba(255, 255, 255, 1);
+  transform: scale(1.05);
+  }
+  /* Cards (Gallery/Events) */
+  .grid{
+  display:grid; gap:18px;
+  grid-template-columns: repeat( auto-fit, minmax(230px, 1fr) );
+  }
+  .card{
+  position:relative; border-radius:16px; overflow:hidden;
+  background:linear-gradient(180deg, rgba(255,255,257,.04), rgba(255,255,257,.02));
+  border:1px solid rgba(255,255,257,.08);
+  box-shadow:0 6px 18px rgba(0,0,0,.25);
+  transform:translateY(10px); opacity:0;
+  transition: transform .5s var(--delay, 0s) ease, opacity .6s ease;
+  }
+  .card.revealed{ transform:translateY(0); opacity:1 }
+  .card img{ width:100%; height:180px; object-fit:cover; display:block; }
+  .card .pad{ padding:14px }
+  .chip{
+  position:absolute; top:10px; right:10px; padding:.3rem .6rem; font-size:.78rem; border-radius:999px;
+  background:rgba(23,197,157,.15); border:1px solid rgba(23,197,157,.45);
+  color:#d8fff6; text-shadow:0 0 10px rgba(23,197,157,.3);
+  backdrop-filter: blur(4px);
+  }
+  /* Footer */
+  footer{ padding:16px 0; border-top:1px solid rgba(255,255,257,.08); color:var(--clr-muted); text-align:center }
+  footer p{ margin:0 }
+  /* Animations */
+  .fade-in-up{ opacity:0; transform: translateY(14px); }
+  .fade-in-up.revealed{
+  opacity:1; transform:none; transition: opacity .6s ease, transform .6s ease;
+  }
+  .nav-animate{
+  opacity:0; transform:translateY(-8px);
+  animation: navIn .7s ease forwards; /* staggered in HTML via style="animation-delay" */
+  }
+  @keyframes navIn{
+  to { opacity:1; transform:none }
+  }
+  /* Parallax helpers */
+  .parallax{ will-change: transform }
+  /* Loading Animation Parallax Scroll Effects */
+  .scroll-reveal {
+  opacity: 0;
+  transform: translateY(60px);
+  transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .scroll-reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+  }
+  .scroll-slide-up {
+  opacity: 0;
+  transform: translateY(80px);
+  transition: all 1s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .scroll-slide-up.revealed {
+  opacity: 1;
+  transform: translateY(0);
+  }
+  .scroll-fade-scale {
+  opacity: 0;
+  transform: scale(0.9) translateY(40px);
+  transition: all 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .scroll-fade-scale.revealed {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  }
+  .scroll-slide-left {
+  opacity: 0;
+  transform: translateX(-60px);
+  transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .scroll-slide-left.revealed {
+  opacity: 1;
+  transform: translateX(0);
+  }
+  .scroll-slide-right {
+  opacity: 0;
+  transform: translateX(60px);
+  transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .scroll-slide-right.revealed {
+  opacity: 1;
+  transform: translateX(0);
+  }
+  .scroll-rotate-in {
+  opacity: 0;
+  transform: rotate(-5deg) scale(0.95);
+  transition: all 1s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .scroll-rotate-in.revealed {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+  }
+  /* Staggered animations for multiple elements */
+  .scroll-stagger-1 { transition-delay: 0.1s; }
+  .scroll-stagger-2 { transition-delay: 0.2s; }
+  .scroll-stagger-3 { transition-delay: 0.3s; }
+  .scroll-stagger-4 { transition-delay: 0.4s; }
+  .scroll-stagger-5 { transition-delay: 0.5s; }
+  /* Responsive */
+  @media (max-width: 960px){
+  .nav-links{ display:none }
+  .hamburger{ display:inline-grid; place-content:center }
+  }
+  @media (prefers-reduced-motion: reduce){
+  .parallax{ transform:none!important }
+  .nav-animate{ animation:none; opacity:1; transform:none }
+  .card, .fade-in-up{ transition:none }
+  .hero video{ filter:brightness(.75) }
+  }
+    </style>
+  </head>
+  <body>
+
+    <!-- SHAZAM LOADER -->
+    <div class="shazam-loader" id="shazamLoader">
+  <div class="loading-container">
+  <div class="background-particles" id="particles"></div>
+  <div class="main-content">
+  <div class="logo-container">
+  <div class="logo-mask" id="logoMask">
+  <img
+  src="SHAZAMSponsor/tsec-logo.png"
+  alt="TSEC Student Council Logo"
+  class="logo-image"
+  />
+  </div>
+  <div class="clock-hand-container" id="clockHand">
+  <div class="clock-hand"></div>
+  </div>
+  </div>
+  <div class="progress-section">
+  <div class="progress-bar-container">
+  <div class="progress-bar" id="progressBar"></div>
+  </div>
+  <div class="progress-percentage" id="progressText">0%</div>
+  <div class="loading-text">Loading...</div>
+  </div>
+  </div>
+  <div class="completion-overlay" id="completionOverlay"></div>
+  </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <header class="navbar" id="navbar">
+  <div class="nav-inner container">
+  <a href="/" class="brand" aria-label="TSEC — Home">
+  <img src="SHAZAMSponsor/tsec-logo.png" alt="TSEC Student Council crest logo" width="44" height="44" />
+  <span>TSEC</span>
+  </a>
+  <nav aria-label="Primary navigation">
+  <ul class="nav-links">
+  <li><a class="nav-animate" style="animation-delay:.05s" href="/">Home</a></li>
+  <li><a class="nav-animate" style="animation-delay:.12s" href="/about">About Us</a></li>
+  <li><a class="nav-animate" style="animation-delay:.19s" href="/gallery">Gallery</a></li>
+  <li><a class="nav-animate" style="animation-delay:.23s" href="/team">Team</a></li>
+  <li><a class="nav-animate" style="animation-delay:.26s" href="/events">Events</a></li>
+  <li><a class="nav-animate" style="animation-delay:.33s" href="/marathon">Marathon</a></li>
+  <li><a class="nav-animate" style="animation-delay:.4s" href="/contact">Contact Us</a></li>
+  </ul>
+  </nav>
+  <button id="hamburger" class="hamburger" aria-controls="mobile-menu" aria-expanded="false" aria-label="Open menu">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+  <path d="M4 6h16M4 12h16M4 18h16"/>
+  </svg>
+  </button>
+  </div>
+    </header>
+
+    <!-- MOBILE OVERLAY MENU -->
+    <div class="mobile-overlay" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Mobile menu">
+  <nav class="mobile-menu">
+  <a href="/" data-close>Home</a>
+  <a href="/about" data-close>About Us</a>
+  <a href="/gallery" data-close>Gallery</a>
+  <a href="/team">Team</a>
+  <a href="/events" data-close>Events</a>
+  <a href="/marathon">Marathon</a>
+  <a href="/contact" data-close>Contact Us</a>
+  </nav>
+    </div>
+
+    <!-- HERO -->
+    <main id="home" class="hero" aria-label="Hero section">
+  <video
+  id="bg-video"
+  autoplay
+  muted
+  loop
+  playsinline
+  preload="auto"
+  >
+  <source src="https://res.cloudinary.com/dx9gbzx8f/video/upload/v1759848686/Avengers_Style_Logo_Animation_Generation_dqwyri.mp4" type="video/mp4" />
+  Your browser does not support the video tag.
+  </video>
+  <!-- hide all hero overlay text for a clean video-only home -->
+  <div class="hero-content container" aria-hidden="true" style="display:none">
+  <p class="eyebrow parallax" data-parallax-speed=".25">Soaring beyond the horizon</p>
+  <h1 class="title parallax" data-parallax-speed=".35">TSEC Student Council</h1>
+  <p class="subtitle fade-in-up" id="hero-subtitle">
+  A vibrant community of creators, innovators, and leaders — building experiences that inspire.
+  </p>
+  <div class="cta-row fade-in-up" style="transition-delay:.08s">
+  <a class="btn" href="/events">Explore Events</a>
+  <a class="btn" href="/gallery" style="background:transparent;border-color:rgba(255,255,257,.22)">
+  View Gallery
+  </a>
+  </div>
+  </div>
+    </main>
+
+    <!-- ABOUT -->
+    <section id="about" class="about-hero-section">
+  <!-- Background Image -->
+  <div class="about-hero-background"></div>
+  <!-- Dark Gradient Overlay -->
+  <div class="about-hero-overlay"></div>
+  <!-- Content -->
+  <div class="about-hero-content">
+  <div class="about-hero-text scroll-fade-scale scroll-stagger-1" id="about-title-section" style="line-height: 1.1;">
+  <p class="about-label">About</p>
+  <h2 class="about-main-heading">TSEC Students' Council</h2>
+  </div>
+  <div class="about-hero-text scroll-slide-left scroll-stagger-2" id="about-description-section">
+  <p class="about-description">
+  The TSEC Students' Council is the voice of the student community, committed to fostering <span class="highlight">growth</span>, <span class="highlight">inclusivity</span>, and <span class="highlight">innovation</span>. It brings together diverse talents and creates a platform for students to express themselves, lead initiatives, and contribute to the vibrant culture of TSEC.
+  </p>
+  </div>
+  <div class="about-hero-text scroll-rotate-in scroll-stagger-3" id="about-empowered-heading-section">
+  <h3 class="about-empowered-heading">Get Empowered</h3>
+  </div>
+  <div class="about-hero-text scroll-slide-right scroll-stagger-4" id="about-empowered-description-section">
+  <p class="about-empowered-description">
+  We provide a dynamic platform for students to showcase their abilities, share ideas, and make their voices heard. More than just a council, it's a family that <span class="highlight">empowers</span> every student to be part of a larger narrative.
+  </p>
+  </div>
+  </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="gallery-section">
+  <div class="gallery-main">
+  <div class="gallery-heading-container scroll-slide-up">
+  <h2 class="gallery-heading">GALLERY</h2>
+  </div>
+  <div class="sliced-gallery">
+  <div class="gallery-container" id="gallery-container">
+  <!-- Gallery slices will be generated by JavaScript -->
+  </div>
+  </div>
+  </div>
+    </section>
+
+    <!-- Image overlay container (initially hidden) -->
+    <div id="image-overlay" class="image-overlay" role="dialog" aria-modal="true" style="display: none;">
+  <button aria-label="Close" class="overlay-backdrop"></button>
+  <div class="overlay-content">
+  <img id="overlay-image" class="overlay-image" src="About_Us/generated_images/Student_crowd_concert_background_4b8948a7.png" alt="Concert crowd with lights and confetti">
+  <!-- Added text overlay at top-left corner -->
+  <div class="overlay-text-container">
+  <span id="overlay-text" class="overlay-text"></span>
+  </div>
+  <div class="overlay-title-container">
+  <span class="overlay-title"></span>
+  </div>
+  <!-- Added view gallery button at bottom -->
+  <div class="view-gallery-container">
+  <button class="view-gallery-button">View Gallery</button>
+  </div>
+  <div class="overlay-close-button-container">
+  <button class="overlay-close-button" aria-label="Close">×</button>
+  </div>
+  </div>
+    </div>
+
+    <!-- EVENTS -->
+    <section id="events" class="events-section">
+  <div class="events-container">
+  <div class="events-header scroll-fade-scale">
+  <h1>Events</h1>
+  </div>
+  <div class="events-grid" id="eventsGrid">
+  <!-- Event cards will be generated by JavaScript -->
+  </div>
+  </div>
+    </section>
+
+    <!-- SHAZAM (special tab) -->
+    <section id="shazam" class="section" aria-labelledby="shazam-title" style="display:none">
+  <div class="container">
+  <div class="fade-in-up">
+  <span class="kicker">Special</span>
+  <h2 id="shazam-title">Shazam — The Sound of TSEC</h2>
+  <p class="lead">
+  Discover tracks from campus events. Coming soon: live song IDs during fests.
+  </p>
+  <a class="btn" href="/contact">Get early access</a>
+  </div>
+  </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact-page">
+  <div class="contact-overlay"></div>
+  <div class="contact-container">
+  <div class="contact-header scroll-reveal">
+  <div class="contact-header-title">
+  <svg class="contact-sparkle" viewBox="0 0 24 24" fill="currentColor">
+  <path d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z" />
+  </svg>
+  <h1>Contact Us</h1>
+  <svg class="contact-sparkle" viewBox="0 0 24 24" fill="currentColor">
+  <path d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z" />
+  </svg>
+  </div>
+  </div>
+  <div class="contact-main-grid">
+  <div class="contact-form scroll-slide-left scroll-stagger-1">
+  <div class="contact-form-header">
+  <div class="contact-form-icon">
+  <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+  <path d="m22 2-7 20-4-9-9-4Z" />
+  <path d="M22 2 11 13" />
+  </svg>
+  </div>
+  <h2>Send us a message</h2>
+  </div>
+  <form id="contactForm">
+  <div class="contact-form-group">
+  <div class="contact-form-row">
+  <div>
+  <label for="name">Your Name</label>
+  <input type="text" id="name" name="name" placeholder="Om Gavade" required>
+  </div>
+  <div>
+  <label for="email">Email Address</label>
+  <input type="email" id="email" name="email" placeholder="om@gmail.com" required>
+  </div>
+  </div>
+  </div>
+  <div class="contact-form-group">
+  <label for="subject">Subject</label>
+  <input type="text" id="subject" name="subject" placeholder="What's this about?" required>
+  </div>
+  <div class="contact-form-group">
+  <label for="message">Message</label>
+  <textarea id="message" name="message" placeholder="Tell us more about your project or inquiry..." required></textarea>
+  </div>
+  <button type="submit" class="contact-submit-btn">
+  <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+  <path d="m22 2-7 20-4-9-9-4Z" />
+  <path d="M22 2 11 13" />
+  </svg>
+  Send Message
+  </button>
+  <!-- Success/Error Messages -->
+  <div id="success-message" class="success-message">
+  <svg style="width: 20px; height: 20px; display: inline-block; margin-right: 8px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+  <path d="M20 6L9 17l-5-5"/>
+  </svg>
+  <span id="success-text">Message sent successfully! Check your email for confirmation.</span>
+  </div>
+  <div id="error-message" class="error-message">
+  <svg style="width: 20px; height: 20px; display: inline-block; margin-right: 8px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+  <path d="M18 6L6 18"/>
+  <path d="M6 6l12 12"/>
+  </svg>
+  <span id="error-text">Failed to send message. Please try again.</span>
+  </div>
+  </form>
+  </div>
+  <div class="contact-info scroll-slide-right scroll-stagger-2">
+  <div class="contact-cards">
+  <div class="contact-card">
+  <div class="contact-card-content">
+  <div class="contact-card-icon email">
+  <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+  <polyline points="22,6 12,13 2,6" />
+  </svg>
+  </div>
+  <div class="contact-card-text">
+  <h3>Email Us</h3>
+  <p>stucounofficial25@gmail.com</p>
+  </div>
+  </div>
+  </div>
+  <div class="contact-card">
+  <div class="contact-card-content">
+  <div class="contact-card-icon location">
+  <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+  <circle cx="12" cy="10" r="3" />
+  </svg>
+  </div>
+  <div class="contact-card-text">
+  <h3>Address</h3>
+  <p>Advocate Nari Gursahani Marg, 37th Road,(Off Linking Road), TPS III, Bandra (west), Mumbai-400050</p>
+  </div>
+  </div>
+  </div>
+  </div>
+  <div class="contact-connect-content" style="margin-top: 2rem;">
+  <h2 class="contact-connect-title">Connect with us on...</h2>
+  <div class="contact-social-icons">
+  <a href="https://www.linkedin.com/company/tsec-students-council/" target="_blank" rel="noopener noreferrer" class="contact-social-link">
+  <div class="contact-social-glow linkedin"></div>
+  <div class="contact-social-icon linkedin">
+  <svg class="contact-icon-lg" viewBox="0 0 24 24" fill="currentColor">
+  <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+  </svg>
+  </div>
+  </a>
+  <a href="https://www.instagram.com/tsecstudentscouncil/" target="_blank" rel="noopener noreferrer" class="contact-social-link">
+  <div class="contact-social-glow instagram"></div>
+  <div class="contact-social-icon instagram">
+  <svg class="contact-icon-lg" viewBox="0 0 24 24" fill="currentColor">
+  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.057-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+  </svg>
+  </div>
+  </a>
+  </div>
+  </div>
+  </div>
+  </div>
+  </div>
+    </section>
+
+    <footer>
+  <div class="container">
+  <p>&copy; <span id="year"></span> TSEC Student Council. All rights reserved.</p>
+  </div>
+    </footer>
+
+    <script>
+  // [Accessibility / Utility]
+  (function() {
+  const yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+  })();
+  // [Nav: darken on scroll]
+  const navbar = document.getElementById('navbar');
+  const onScroll = () => {
+  if (window.scrollY > 10) navbar.classList.add('scrolled');
+  else navbar.classList.remove('scrolled');
+  };
+  onScroll();
+  // Disable heavy scroll work while overlay is open
+  window.addEventListener('scroll', ()=>{
+  if (document.body.classList.contains('overlay-open')) return;
+  onScroll();
+  }, { passive: true });
+  // [Mobile menu]
+  const hamb = document.getElementById('hamburger');
+  const overlay = document.getElementById('mobile-menu');
+  function toggleMenu(force){
+  const open = typeof force === 'boolean' ? force : !overlay.classList.contains('open');
+  overlay.classList.toggle('open', open);
+  hamb.setAttribute('aria-expanded', String(open));
+  document.body.style.overflow = open ? 'hidden' : '';
+  }
+  hamb.addEventListener('click', () => toggleMenu());
+  overlay.addEventListener('click', (e) => {
+  if (e.target === overlay || e.target.hasAttribute('data-close')) toggleMenu(false);
+  });
+  // Close on ESC
+  window.addEventListener('keydown', (e)=>{ if(e.key==='Escape') toggleMenu(false) });
+  // [Reveal on view]
+  const revealables = document.querySelectorAll('.fade-in-up, .card');
+  const io = new IntersectionObserver((entries)=>{
+  for (const entry of entries){
+  if (entry.isIntersecting){
+  entry.target.classList.add('revealed');
+  io.unobserve(entry.target);
+  }
+  }
+  }, { threshold: .15 });
+  revealables.forEach(el=>io.observe(el));
+  // Expose a helper to observe dynamically added elements (e.g., events cards)
+  window.observeReveal = function(elements) {
+  if (!elements) return;
+  if (elements instanceof Element) {
+  io.observe(elements);
+  return;
+  }
+  try {
+  elements.forEach(el => io.observe(el));
+  } catch {}
+  }
+  // [Enhanced Parallax with Loading Animation Effects]
+  const parallaxEls = document.querySelectorAll('[data-parallax-speed]');
+  let scrollAnimElements = document.querySelectorAll('.scroll-reveal, .scroll-slide-up, .scroll-fade-scale, .scroll-slide-left, .scroll-slide-right, .scroll-rotate-in');
+  let ticking = false;
+  // Function to update scroll animation elements (for dynamically added content)
+  function updateScrollAnimations() {
+  scrollAnimElements = document.querySelectorAll('.scroll-reveal, .scroll-slide-up, .scroll-fade-scale, .scroll-slide-left, .scroll-slide-right, .scroll-rotate-in');
+  // Reset newly added elements to initial state
+  scrollAnimElements.forEach((el, index) => {
+  if (!el.classList.contains('revealed')) {
+  el.classList.remove('revealed');
+  }
+  });
+  }
+  // Expose function globally for use by other scripts
+  window.updateScrollAnimations = updateScrollAnimations;
+  function applyParallax(){
+  const scrollY = window.scrollY;
+  const windowHeight = window.innerHeight;
+  // Original parallax elements
+  parallaxEls.forEach(el=>{
+  const speed = parseFloat(el.getAttribute('data-parallax-speed')) || .2;
+  el.style.transform = `translateY(${Math.round(scrollY * speed)}px)`;
+  });
+  // Loading animation scroll effects
+  scrollAnimElements.forEach((el, index) => {
+  const rect = el.getBoundingClientRect();
+  const elementTop = rect.top;
+  const elementHeight = rect.height;
+  // Trigger animation when element is 15% visible from bottom
+  const triggerPoint = windowHeight * 0.85;
+  if (elementTop < triggerPoint && elementTop + elementHeight > 0) {
+  if (!el.classList.contains('revealed')) {
+  // Add a slight delay for staggered effect if multiple elements
+  setTimeout(() => {
+  el.classList.add('revealed');
+  }, index * 50); // 50ms delay between elements
+  }
+  }
+  });
+  // Parallax background movement for sections
+  const bgSections = document.querySelectorAll('.gallery-section, .events-section, .contact-page, .about-hero-section');
+  bgSections.forEach(section => {
+  const rect = section.getBoundingClientRect();
+  const elementTop = rect.top;
+  const elementHeight = rect.height;
+  if (elementTop < windowHeight && elementTop + elementHeight > 0) {
+  const scrollProgress = (windowHeight - elementTop) / (windowHeight + elementHeight);
+  const parallaxOffset = scrollProgress * 50; // 50px max movement
+  // Apply subtle background parallax
+  if (section.style.backgroundImage) {
+  section.style.backgroundPosition = `center calc(50% + ${parallaxOffset}px)`;
+  }
+  }
+  });
+  ticking = false;
+  }
+  // Initialize scroll animations
+  function initScrollAnimations() {
+  // Reset all elements to initial state
+  scrollAnimElements.forEach(el => {
+  el.classList.remove('revealed');
+  });
+  // Trigger initial check
+  applyParallax();
+  }
+  // Enhanced scroll listener
+  window.addEventListener('scroll', ()=>{
+  if (document.body.classList.contains('overlay-open')) return;
+  if (!ticking){ requestAnimationFrame(applyParallax); ticking = true; }
+  }, { passive:true });
+  // Initialize on page load
+  window.addEventListener('load', initScrollAnimations);
+  // Also initialize on DOM ready as fallback
+  if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initScrollAnimations);
+  } else {
+  initScrollAnimations();
+  }
+  // [Clean URL Navigation Handler]
+  (function() {
+  // Map URL paths to section IDs
+  const routeMap = {
+  '/': 'home',
+  '/home': 'home',
+  '/about': 'about',
+  '/gallery': 'gallery',
+  '/events': 'events',
+  '/contact': 'contact'
+  };
+  // Function to scroll to a section by ID
+  function scrollToSection(sectionId) {
+  const targetElement = document.getElementById(sectionId);
+  if (targetElement) {
+  // Small delay to ensure page is fully loaded
+  setTimeout(() => {
+  // Get navbar height for offset
+  const navbar = document.querySelector('.navbar');
+  const navbarHeight = navbar ? navbar.offsetHeight : 0;
+  // Calculate position with navbar offset
+  const elementPosition = targetElement.getBoundingClientRect().top + window.pageYOffset;
+  const offsetPosition = elementPosition - navbarHeight;
+  // Smooth scroll with offset
+  window.scrollTo({
+  top: offsetPosition,
+  behavior: 'smooth'
+  });
+  // Update URL to clean URL (if not already correct)
+  if (window.history && window.history.replaceState) {
+  const currentPath = window.location.pathname;
+  const targetPath = '/' + (sectionId === 'home' ? '' : sectionId);
+  if (currentPath !== targetPath) {
+  window.history.replaceState(null, '', targetPath);
+  }
+  }
+  }, 100);
+  }
+  }
+  // Handle navigation on page load
+  function handleRoute() {
+  const path = window.location.pathname;
+  const sectionId = routeMap[path] || routeMap['/']; // Default to home
+  if (sectionId) {
+  scrollToSection(sectionId);
+  }
+  }
+  // Handle navigation on page load
+  if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', handleRoute);
+  } else {
+  handleRoute();
+  }
+  // Handle browser back/forward buttons
+  window.addEventListener('popstate', handleRoute);
+  // Intercept navigation clicks to handle smooth scrolling
+  document.addEventListener('click', (e) => {
+  const link = e.target.closest('a[href^="/"]');
+  if (link && link.hostname === window.location.hostname) {
+  const href = link.getAttribute('href');
+  const path = new URL(href, window.location.origin).pathname;
+  // If it's a route we handle, prevent default and scroll
+  if (routeMap[path]) {
+  e.preventDefault();
+  scrollToSection(routeMap[path]);
+  // Update URL
+  window.history.pushState(null, '', path);
+  }
+  }
+  });
+  // [Scroll-spy: keep URL in sync with visible section while scrolling]
+  const sectionConfig = [
+  { id: 'home', path: '/' },
+  { id: 'about', path: '/about' },
+  { id: 'gallery', path: '/gallery' },
+  { id: 'events', path: '/events' },
+  { id: 'contact', path: '/contact' }
+  ];
+  let lastPath = (window.location.pathname === '/' || window.location.pathname === '') ? '/' : window.location.pathname;
+  let scrollUrlDebounce = null;
+  function getActiveSection() {
+  const navbar = document.querySelector('.navbar');
+  const navbarHeight = (navbar && navbar.offsetHeight) || 0;
+  const threshold = navbarHeight + 100;
+  for (let i = sectionConfig.length - 1; i >= 0; i--) {
+  const el = document.getElementById(sectionConfig[i].id);
+  if (!el) continue;
+  const rect = el.getBoundingClientRect();
+  if (rect.height === 0) continue;
+  if (rect.top <= threshold) return sectionConfig[i];
+  }
+  return sectionConfig[0];
+  }
+  function updateUrlFromScroll() {
+  if (document.body.classList.contains('overlay-open')) return;
+  const loader = document.getElementById('shazamLoader');
+  if (loader && !loader.classList.contains('hidden')) return;
+  const active = getActiveSection();
+  if (active && active.path !== lastPath) {
+  lastPath = active.path;
+  if (window.history && window.history.replaceState) {
+  window.history.replaceState(null, '', active.path);
+  }
+  }
+  }
+  window.addEventListener('scroll', function() {
+  clearTimeout(scrollUrlDebounce);
+  scrollUrlDebounce = setTimeout(updateUrlFromScroll, 150);
+  }, { passive: true });
+  window.addEventListener('load', function() { setTimeout(updateUrlFromScroll, 600); });
+  })();
+  // [Video: respect reduced motion]
+  const video = document.getElementById('bg-video');
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced) {
+  video.removeAttribute('autoplay');
+  try{ video.pause(); }catch{}
+  }
+  // [Defensive autoplay handling on iOS/older browsers]
+  video.addEventListener('error', ()=> { console.warn('[v0] Background video failed to load. Fallback poster will display.'); });
+  video.addEventListener('loadeddata', ()=> {
+  // Ensures cover + starts if allowed
+  if (video.muted && video.paused) { video.play().catch(()=>{}); }
+  });
+  // [Shazam Loader]
+  (function() {
+  // Check if this is a fresh page load or reload (not navigation via hash/back button)
+  function shouldShowLoader() {
+  // Check if loader was already shown in this session
+  const loaderShown = sessionStorage.getItem('tsec-loader-shown');
+  // Check navigation type using Performance API (with fallback)
+  let navigationType = null;
+  try {
+  const navEntries = performance.getEntriesByType('navigation');
+  if (navEntries && navEntries.length > 0) {
+  navigationType = navEntries[0].type;
+  } else if (performance.navigation) {
+  // Fallback for older browsers
+  const navType = performance.navigation.type;
+  navigationType = navType === 0 ? 'navigate' : navType === 1 ? 'reload' : 'back_forward';
+  }
+  } catch (e) {
+  // If Performance API is not available, assume it's a fresh load
+  navigationType = 'navigate';
+  }
+  // Show loader only if:
+  // 1. It's a fresh navigation (type === 'navigate') - first visit
+  // 2. It's a reload (type === 'reload') - user pressed F5 or reload button
+  // 3. Loader hasn't been shown in this session yet
+  const isFreshLoad = navigationType === 'navigate' || navigationType === 'reload';
+  // If it's a fresh load/reload and loader hasn't been shown, show it
+  if (isFreshLoad && !loaderShown) {
+  sessionStorage.setItem('tsec-loader-shown', 'true');
+  return true;
+  }
+  // Otherwise, don't show loader
+  return false;
+  }
+  let progress = 0;
+  let isComplete = false;
+  let shouldShow = null; // Cache the result
+  function createParticles() {
+  const particlesContainer = document.getElementById('particles');
+  if (!particlesContainer) return;
+  for (let i = 0; i < 20; i++) {
+  const particle = document.createElement('div');
+  particle.className = 'particle';
+  particle.style.left = Math.random() * 100 + '%';
+  particle.style.top = Math.random() * 100 + '%';
+  particle.style.animationDelay = Math.random() * 3 + 's';
+  particlesContainer.appendChild(particle);
+  }
+  }
+  function updateAnimation() {
+  const logoMask = document.getElementById('logoMask');
+  const clockHand = document.getElementById('clockHand');
+  const progressBar = document.getElementById('progressBar');
+  const progressText = document.getElementById('progressText');
+  if (!logoMask || !clockHand || !progressBar || !progressText) return;
+  const angle = progress * 3.6;
+  const maskGradient = `conic-gradient(from -90deg at 50% 50%, black 0deg, black ${angle}deg, transparent ${angle}deg, transparent 360deg)`;
+  logoMask.style.maskImage = maskGradient;
+  logoMask.style.webkitMaskImage = maskGradient;
+  clockHand.style.transform = `rotate(${angle - 90}deg)`;
+  progressBar.style.width = progress + '%';
+  progressText.textContent = Math.round(progress) + '%';
+  }
+  function animate() {
+  const shazamLoader = document.getElementById('shazamLoader');
+  const completionOverlay = document.getElementById('completionOverlay');
+  if (progress >= 100) {
+  if (!isComplete) {
+  isComplete = true;
+  setTimeout(() => {
+  if (completionOverlay) {
+  completionOverlay.classList.add('active');
+  }
+  // Hide loader after completion overlay
+  setTimeout(() => {
+  if (shazamLoader) {
+  shazamLoader.classList.add('hidden');
+  }
+  }, 1000);
+  }, 500);
+  }
+  return;
+  }
+  progress += 1;
+  updateAnimation();
+  setTimeout(animate, 40);
+  }
+  function initLoader() {
+  // Check once and cache the result
+  if (shouldShow === null) {
+  shouldShow = shouldShowLoader();
+  }
+  const shazamLoader = document.getElementById('shazamLoader');
+  // If loader shouldn't be shown, hide it immediately
+  if (!shouldShow) {
+  if (shazamLoader) {
+  shazamLoader.classList.add('hidden');
+  }
+  return;
+  }
+  // Show and animate loader
+  createParticles();
+  updateAnimation();
+  animate();
+  }
+  // Hide loader immediately if it shouldn't be shown (before DOM is ready)
+  if (typeof sessionStorage !== 'undefined') {
+  shouldShow = shouldShowLoader();
+  if (!shouldShow) {
+  // Use inline style to hide immediately
+  const loaderStyle = document.createElement('style');
+  loaderStyle.textContent = '#shazamLoader { display: none !important; }';
+  if (document.head) {
+  document.head.appendChild(loaderStyle);
+  } else {
+  // If head doesn't exist yet, wait for DOM
+  document.addEventListener('DOMContentLoaded', function() {
+  document.head.appendChild(loaderStyle);
+  });
+  }
+  }
+  }
+  // Start loader when page loads (only if it's a fresh load/reload)
+  if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initLoader);
+  } else {
+  // DOM is already ready
+  initLoader();
+  }
+  })();
+  // [About Us Section Animation]
+  (function() {
+  // Set up animation timing for About Us section
+  const aboutElements = [
+  { id: 'about-title-section', delay: 0 },
+  { id: 'about-description-section', delay: 500 },
+  { id: 'about-empowered-heading-section', delay: 1000 },
+  { id: 'about-empowered-description-section', delay: 1500 }
+  ];
+  // Function to make About Us elements visible with delay
+  function animateAboutElements() {
+  aboutElements.forEach(element => {
+  setTimeout(() => {
+  const el = document.getElementById(element.id);
+  if (el) {
+  el.classList.add('revealed');
+  }
+  }, element.delay);
+  });
+  }
+  // Start About Us animations when section comes into view
+  const aboutSection = document.getElementById('about');
+  if (aboutSection) {
+  const aboutObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+  if (entry.isIntersecting) {
+  animateAboutElements();
+  aboutObserver.unobserve(entry.target);
+  }
+  });
+  }, { threshold: 0.3 });
+  aboutObserver.observe(aboutSection);
+  }
+  })();
+  // [Gallery Section Functionality]
+  (function() {
+  // Gallery event data
+  const EVENTS = [
+  { name: "SHAZAM", objectPosition: "22% 50%", image: "MainImg/shaz1.JPG" },
+  { name: "MARATHON", objectPosition: "50% 50%", image: "MainImg/mara1.JPG" },
+  { name: "FAISCA", objectPosition: "78% 50%", image: "MainImg/fias1.jpeg" }
+  ];
+  // Placeholder for overlay
+  const PLACEHOLDER_SRC = "MainImg/shaz1.JPG";
+  // DOM elements
+  const galleryContainer = document.getElementById('gallery-container');
+  const imageOverlay = document.getElementById('image-overlay');
+  const overlayImage = document.getElementById('overlay-image');
+  const overlayBackdrop = document.querySelector('.overlay-backdrop');
+  const overlayCloseButton = document.querySelector('.overlay-close-button');
+  const overlayContent = document.querySelector('.overlay-content');
+  // Create gallery slices
+  function createGallerySlices() {
+  EVENTS.forEach((event, index) => {
+  const { name, objectPosition, image } = event;
+  // Create slice container
+  const slice = document.createElement('div');
+  slice.className = 'gallery-slice';
+  slice.setAttribute('role', 'button');
+  slice.setAttribute('aria-label', `Open ${name} photo`);
+  slice.setAttribute('tabindex', '0');
+  // Set staggered animation delay
+  slice.style.transitionDelay = `${index * 70}ms`;
+  // Create image
+  const img = document.createElement('img');
+  img.className = 'gallery-slice-image';
+  img.src = image;
+  img.alt = 'Concert crowd with lights and confetti';
+  img.style.objectPosition = objectPosition;
+  img.setAttribute('crossorigin', 'anonymous');
+  // Create overlay
+  const overlay = document.createElement('div');
+  overlay.className = 'gallery-slice-overlay';
+  overlay.setAttribute('aria-hidden', 'true');
+  // Create top label
+  const labelContainer = document.createElement('div');
+  labelContainer.className = 'gallery-slice-label';
+  const label = document.createElement('span');
+  label.textContent = name;
+  labelContainer.appendChild(label);
+  // Create vertical hover indicator
+  const verticalLabel = document.createElement('div');
+  verticalLabel.className = 'vertical-hover-label';
+  verticalLabel.setAttribute('aria-hidden', 'true');
+  const verticalLabelText = document.createElement('span');
+  verticalLabelText.textContent = name;
+  verticalLabel.appendChild(verticalLabelText);
+  // Create loading skeleton
+  const skeleton = document.createElement('div');
+  skeleton.className = 'skeleton';
+  skeleton.style.display = 'none';
+  const skeletonShine = document.createElement('div');
+  skeletonShine.className = 'skeleton-shine';
+  skeletonShine.setAttribute('aria-hidden', 'true');
+  skeleton.appendChild(skeletonShine);
+  // Create initial load mask
+  const loadMask = document.createElement('div');
+  loadMask.className = 'load-mask';
+  loadMask.setAttribute('aria-hidden', 'true');
+  loadMask.style.animationDelay = `${200 + index * 90}ms`;
+  // Create highlight bar
+  const highlightBar = document.createElement('div');
+  highlightBar.className = 'highlight-bar';
+  highlightBar.setAttribute('aria-hidden', 'true');
+  highlightBar.style.animationDelay = `${200 + index * 90}ms`;
+  // Add event listeners
+  slice.addEventListener('click', () => openOverlay(name, objectPosition, slice));
+  slice.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' || e.key === ' ') {
+  e.preventDefault();
+  openOverlay(name, objectPosition, slice);
+  }
+  });
+  // Handle image loading
+  img.onload = () => {
+  skeleton.style.display = 'none';
+  };
+  img.onerror = () => {
+  skeleton.style.display = 'block';
+  };
+  // Append all elements to slice
+  slice.appendChild(img);
+  slice.appendChild(overlay);
+  slice.appendChild(labelContainer);
+  slice.appendChild(verticalLabel);
+  slice.appendChild(skeleton);
+  slice.appendChild(loadMask);
+  slice.appendChild(highlightBar);
+  // Append slice to gallery container
+  galleryContainer.appendChild(slice);
+  // Trigger staggered reveal animation
+  setTimeout(() => {
+  slice.classList.add('mounted');
+  }, 80 * index);
+  });
+  }
+  // Open image overlay
+  function openOverlay(label, objectPosition, sliceElement) {
+  if (!imageOverlay || !overlayImage) return;
+  // Set overlay image and title
+  let overlayImageUrl;
+  if (label === 'SHAZAM') {
+    overlayImageUrl = 'MainImg/shaz1.JPG';
+  } else if (label === 'MARATHON') {
+    overlayImageUrl = 'MainImg/mara1.JPG';
+  } else if (label === 'FAISCA') {
+    overlayImageUrl = 'MainImg/fias1.jpeg';
+  }
+  overlayImage.src = overlayImageUrl;
+  overlayImage.style.objectPosition = 'center'; // Reset object position to show full image
+  // Set the text overlay in top-left corner
+  document.getElementById('overlay-text').textContent = label;
+  // Ensure the image is loaded at full quality
+  overlayImage.setAttribute('loading', 'eager');
+  // Show overlay
+  imageOverlay.style.display = 'flex';
+  // Lock scroll
+  document.body.style.overflow = 'hidden';
+  // Trigger animations
+  requestAnimationFrame(() => {
+  imageOverlay.classList.add('active');
+  });
+  // Set aria attributes
+  imageOverlay.setAttribute('aria-label', `${label} photo expanded`);
+  // Add event listener for the View Gallery button
+  const viewGalleryButton = document.querySelector('.view-gallery-button');
+  viewGalleryButton.onclick = function() {
+  // Determine which gallery to open based on the event name
+  const eventName = label.toUpperCase();
+  let galleryUrl = '';
+  switch(eventName) {
+  case 'SHAZAM':
+  galleryUrl = '/shazam_gallery';
+  break;
+  case 'MARATHON':
+  galleryUrl = '/marathon_gallery';
+  break;
+  case 'FAISCA':
+  galleryUrl = '/faisca_gallery';
+  break;
+  default:
+  console.warn('Unknown event:', eventName);
+  return;
+  }
+  // Navigate to the gallery page
+  window.location.href = galleryUrl;
+  };
+  }
+  // Close image overlay
+  function closeOverlay() {
+  if (!imageOverlay) return;
+  imageOverlay.classList.remove('active');
+  // Animate closing
+  setTimeout(() => {
+  imageOverlay.style.display = 'none';
+  document.body.style.overflow = '';
+  }, 650); // Match transition duration
+  }
+  // Event listeners for closing overlay
+  if (overlayBackdrop) {
+  overlayBackdrop.addEventListener('click', closeOverlay);
+  }
+  if (overlayCloseButton) {
+  overlayCloseButton.addEventListener('click', closeOverlay);
+  }
+  // Close on escape key
+  document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && imageOverlay.style.display !== 'none') {
+  closeOverlay();
+  }
+  });
+  // Initialize gallery immediately
+  createGallerySlices();
+  })();
+  // [Events Section Functionality]
+  (function() {
+  // Events data
+  const eventsData = [
+  {
+  id: "1",
+  title: "Shazam",
+  image: "MainImg/shaz2.JPG",
+  description: "Shazam, the flagship sports event conducted by the Student Council of TSEC, is where passion, energy, and teamwork come alive. From the adrenaline of football and cricket to the intensity of basketball, badminton, and more, Shazam celebrates the spirit of competition and the joy of sportsmanship. With unity, determination, and enthusiasm at its core, the event provides a dynamic platform for students to showcase their skills, challenge their limits, and create unforgettable moments both on and off the field.",
+  subEvents: [
+  {
+  id: "1-1",
+  title: "Crickout (cricket)",
+  tagline: "Flagship • Technology",
+  description: "Dive deep into the world of artificial intelligence and machine learning with hands-on workshops and expert presentations.",
+  details: "Join us for an immersive experience featuring cutting-edge AI demonstrations, practical ML workshops, and networking opportunities with leading researchers and practitioners in the field."
+  },
+  {
+  id: "1-2",
+  title: "Offside (football)",
+  tagline: "Innovation • Cryptocurrency",
+  description: "Discover how blockchain technology is transforming industries and creating new opportunities for businesses.",
+  details: "Explore real-world blockchain applications, learn about smart contracts, and understand the future of decentralized finance through interactive sessions and case studies."
+  },
+  {
+  id: "1-3",
+  title: "Badminton",
+  tagline: "Future Tech • Research",
+  description: "Understand the potential of quantum computing and its implications for the future of technology.",
+  details: "Get insights into quantum algorithms, hardware developments, and potential applications that could revolutionize computing as we know it."
+  },
+  {
+  id: "1-4",
+  title: "Table tennis",
+  tagline: "Flagship • Technology",
+  description: "Dive deep into the world of artificial intelligence and machine learning with hands-on workshops and expert presentations.",
+  details: "Join us for an immersive experience featuring cutting-edge AI demonstrations, practical ML workshops, and networking opportunities with leading researchers and practitioners in the field."
+  },
+  {
+  id: "1-5",
+  title: "Carrom",
+  tagline: "Innovation • Cryptocurrency",
+  description: "Discover how blockchain technology is transforming industries and creating new opportunities for businesses.",
+  details: "Explore real-world blockchain applications, learn about smart contracts, and understand the future of decentralized finance through interactive sessions and case studies."
+  },
+  {
+  id: "1-6",
+  title: "Chess",
+  tagline: "Future Tech • Research",
+  description: "Understand the potential of quantum computing and its implications for the future of technology.",
+  details: "Get insights into quantum algorithms, hardware developments, and potential applications that could revolutionize computing as we know it."
+  }
+  ]
+  },
+  {
+  id: "2",
+  title: "Marathon",
+  image: "MainImg/mara2.JPG",
+  description: "The Marathon at TSEC is more than just a race — it's a celebration of endurance, resilience, and community spirit. With every stride, participants push past limits, unite in purpose, and embrace the thrill of the journey. From seasoned runners to first-time challengers, the event brings together individuals driven by determination and the joy of movement. At its heart, the marathon embodies strength, perseverance, and the unstoppable will to go the distance.",
+  subEvents: [
+  {
+  id: "2-1",
+  title: "Digital Art Showcase",
+  tagline: "Exhibition • Contemporary",
+  description: "Experience stunning digital artworks from emerging and established artists pushing the boundaries of creativity.",
+  details: "Immerse yourself in interactive digital installations, VR art experiences, and meet the artists behind groundbreaking digital creations."
+  }
+  ]
+  },
+  {
+  id: "3",
+  title: "Faisca",
+  image: "MainImg/fias2.jpeg",
+  description: "Faisca, the cultural extravaganza of TSEC, is where creativity, talent, and passion come alive on one vibrant stage. From soulful musical performances and captivating dance showcases to thought-provoking theatre and dazzling fashion, Faisca celebrates the spirit of art in all its forms. With imagination, expression, and collaboration at its heart, the event offers a dynamic platform for students to shine, connect, and create memories that last long after the spotlight fades.",
+  subEvents: [
+  {
+  id: "3-1",
+  title: "Renewable Energy",
+  tagline: "Green Tech • Innovation",
+  description: "Explore the latest developments in renewable energy technologies and their impact on global sustainability.",
+  details: "Learn about solar, wind, and emerging renewable technologies, their implementation challenges, and success stories from around the world."
+  },
+  {
+  id: "3-2",
+  title: "Circular Economy",
+  tagline: "Business • Sustainability",
+  description: "Understand how businesses are adopting circular economy principles to reduce waste and create value.",
+  details: "Discover innovative business models, waste reduction strategies, and how companies are turning sustainability into competitive advantage."
+  },
+  {
+  id: "3-3",
+  title: "Climate Action",
+  tagline: "Global Impact • Policy",
+  description: "Discuss global climate initiatives and how individuals and organizations can contribute to meaningful change.",
+  details: "Engage with climate scientists, policy makers, and activists to understand current challenges and actionable solutions for climate change."
+  },
+  {
+  id: "3-4",
+  title: "Renewable Energy",
+  tagline: "Green Tech • Innovation",
+  description: "Explore the latest developments in renewable energy technologies and their impact on global sustainability.",
+  details: "Learn about solar, wind, and emerging renewable technologies, their implementation challenges, and success stories from around the world."
+  },
+  {
+  id: "3-5",
+  title: "Circular Economy",
+  tagline: "Business • Sustainability",
+  description: "Understand how businesses are adopting circular economy principles to reduce waste and create value.",
+  details: "Discover innovative business models, waste reduction strategies, and how companies are turning sustainability into competitive advantage."
+  }
+  ]
+  }
+  ];
+  // Initialize the events section
+  function initEvents() {
+  renderEventCards();
+  }
+  // Render event cards
+  function renderEventCards() {
+  const grid = document.getElementById('eventsGrid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  eventsData.forEach((event, index) => {
+  const card = document.createElement('div');
+  // Alternate between different animation types for variety
+  const animationTypes = ['scroll-fade-scale', 'scroll-slide-up', 'scroll-rotate-in'];
+  const animationType = animationTypes[index % animationTypes.length];
+  const staggerClass = `scroll-stagger-${Math.min(index + 1, 5)}`;
+  card.className = `event-card ${animationType} ${staggerClass}`;
+  card.innerHTML = `
+  <div class="card-image-container">
+  <img src="${event.image}" alt="${event.title}" class="card-image">
+  <div class="event-image-overlay"></div>
+  </div>
+  <div class="card-header">
+  <h3 class="card-title">${event.title}</h3>
+  </div>
+  <div class="card-content">
+  <p class="card-description">${event.description}</p>
+  </div>
+  <div class="card-footer">
+  <button class="know-more-btn" data-event-title="${event.title}">Know More</button>
+  </div>
+  `;
+  // Add click handler to the "Know More" button
+  const knowMoreBtn = card.querySelector('.know-more-btn');
+  if (knowMoreBtn) {
+  knowMoreBtn.addEventListener('click', (e) => {
+  e.stopPropagation(); // Prevent card click if any
+  // Navigate for Shazam card
+  if (event.title === 'Shazam') {
+  window.location.href = '/shazam';
+  }
+  // Navigate for Faisca card to Instagram in new tab
+  else if (event.title === 'Faisca') {
+  window.open('https://www.instagram.com/tsecstudentscouncil/', '_blank', 'noopener,noreferrer');
+  }
+  // For Marathon, do nothing (button click is ignored)
+  });
+  }
+  grid.appendChild(card);
+  });
+  // Hook newly added cards into scroll animations
+  if (window.observeReveal) {
+  const newCards = grid.querySelectorAll('.event-card');
+  window.observeReveal(newCards);
+  }
+  // Update scroll animation elements list to include new cards
+  window.updateScrollAnimations && window.updateScrollAnimations();
+  }
+  // Initialize when DOM is ready
+  if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initEvents);
+  } else {
+  initEvents();
+  }
+  })();
+  // [Contact Form Handler with Express + Nodemailer]
+  document.getElementById('contactForm').addEventListener('submit', async function (e) {
+  e.preventDefault();
+  const submitBtn = this.querySelector('button[type="submit"]');
+  const originalBtnText = submitBtn.innerHTML;
+  const successMessage = document.getElementById('success-message');
+  const errorMessage = document.getElementById('error-message');
+  const successText = document.getElementById('success-text');
+  const errorText = document.getElementById('error-text');
+  // Hide previous messages
+  successMessage.style.display = 'none';
+  errorMessage.style.display = 'none';
+  // Show loading state
+  submitBtn.disabled = true;
+  submitBtn.innerHTML = `
+  <svg class="contact-icon animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+  <path d="M21 12a9 9 0 11-6.219-8.56"/>
+  </svg>
+  Sending...
+  `;
+  try {
+  // Get form data
+  const formData = {
+  name: this.name.value.trim(),
+  email: this.email.value.trim(),
+  subject: this.subject.value.trim(),
+  message: this.message.value.trim()
+  };
+  // Client-side validation
+  if (!formData.name || !formData.email || !formData.subject || !formData.message) {
+  throw new Error('Please fill in all required fields');
+  }
+  if (formData.name.length < 2 || formData.name.length > 100) {
+  throw new Error('Name must be between 2 and 100 characters');
+  }
+  if (formData.subject.length < 5 || formData.subject.length > 200) {
+  throw new Error('Subject must be between 5 and 200 characters');
+  }
+  if (formData.message.length < 10 || formData.message.length > 2000) {
+  throw new Error('Message must be between 10 and 2000 characters');
+  }
+  // Email validation
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRegex.test(formData.email)) {
+  throw new Error('Please enter a valid email address');
+  }
+  // Send to Express API
+  const response = await fetch(`${window.location.origin}/api/contact`, {
+  method: 'POST',
+  headers: {
+  'Content-Type': 'application/json',
+  },
+  body: JSON.stringify(formData)
+  });
+  const result = await response.json();
+  if (response.ok && result.success) {
+  // Show success message
+  submitBtn.innerHTML = `
+  <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+  <path d="M20 6L9 17l-5-5"/>
+  </svg>
+  Message Sent!
+  `;
+  submitBtn.style.backgroundColor = '#10b981';
+  successText.textContent = result.message || 'Message sent successfully! Check your email for confirmation.';
+  successMessage.style.display = 'block';
+  console.log('Email sent successfully via Express + Nodemailer!');
+  // Reset form after delay
+  setTimeout(() => {
+  this.reset();
+  submitBtn.disabled = false;
+  submitBtn.innerHTML = originalBtnText;
+  submitBtn.style.backgroundColor = '';
+  successMessage.style.display = 'none';
+  }, 6000);
+  } else {
+  // Handle validation errors
+  if (result.details && Array.isArray(result.details)) {
+  const errorMessages = result.details.map(detail => detail.msg).join(', ');
+  throw new Error(errorMessages);
+  } else {
+  throw new Error(result.error || 'Failed to send message');
+  }
+  }
+  } catch (error) {
+  console.error('Failed to send email:', error);
+  // Show error message
+  submitBtn.innerHTML = `
+  <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+  <path d="M18 6L6 18"/>
+  <path d="M6 6l12 12"/>
+  </svg>
+  Failed to Send
+  `;
+  submitBtn.style.backgroundColor = '#ef4444';
+  // Handle rate limiting
+  if (error.message && error.message.includes('Too many')) {
+  errorText.textContent = 'Too many requests. Please wait 15 minutes before trying again.';
+  } else {
+  errorText.textContent = error.message || 'Failed to send message. Please try again.';
+  }
+  errorMessage.style.display = 'block';
+  // Reset button after delay
+  setTimeout(() => {
+  submitBtn.disabled = false;
+  submitBtn.innerHTML = originalBtnText;
+  submitBtn.style.backgroundColor = '';
+  errorMessage.style.display = 'none';
+  }, 6000);
+  }
+  });
+    </script>
+  </body>
+</html>

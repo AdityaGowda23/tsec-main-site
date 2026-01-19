@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - TSEC Students' Council</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #ffffff;
+            background-color: #000000;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* Background Image */
+        .hero-background {
+            position: absolute;
+            inset: 0;
+            background-image: url('generated_images/3.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        /* Dark Gradient Overlay */
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.55);
+        }
+
+        /* Content */
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 2rem;
+            max-width: 65%;
+            margin: 0 auto;
+            margin-top: -5vh; /* Move content higher on the page */
+            background-color: rgba(0,0,0,0.2);
+            backdrop-filter: blur(4px);
+            border-radius: 0.5rem;
+        }
+
+        /* Text Styling */
+        .hero-text {
+            margin-bottom: 0.25rem;
+            padding: 5px 0;
+        }
+
+        .about-label {
+            font-size: 40px;
+            color: #FFFFFF;
+            margin-bottom: 0;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 800;
+            text-align: center;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .main-heading {
+            font-size: 30px;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-bottom: 1rem;
+            letter-spacing: 0.02em;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .description {
+            font-size: 17px;
+            color: #F1F1F1;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+            font-family: 'Roboto', sans-serif;
+        }
+        
+        .description .highlight {
+            font-weight: 600;
+            color: #FFD700;
+        }
+
+        .empowered-heading {
+            font-size: 27px;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-bottom: 1rem;
+            letter-spacing: 0.02em;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .empowered-description {
+            font-size: 17px;
+            color: #F1F1F1;
+            line-height: 1.6;
+            font-weight: 400;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+            font-family: 'Roboto', sans-serif;
+        }
+        
+        .empowered-description .highlight {
+            font-weight: 600;
+            color: #FFD700;
+        }
+
+        /* Animation Classes */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 767px) {
+            .hero-content {
+                max-width: 90%;
+                padding: 1.5rem;
+            }
+            
+            .about-label {
+                font-size: 36px;
+            }
+            
+            .main-heading {
+                font-size: 28px;
+            }
+            
+            .description, .empowered-description {
+                font-size: 16px;
+            }
+            
+            .empowered-heading {
+                font-size: 26px;
+            }
+        }
+        
+        @media (min-width: 768px) {
+            .about-label {
+                font-size: 42px;
+            }
+            
+            .main-heading {
+                font-size: 32px;
+            }
+            
+            .description, .empowered-description {
+                font-size: 18px;
+            }
+            
+            .empowered-heading {
+                font-size: 28px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .hero-content {
+                max-width: 60%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="hero-section">
+        <!-- Background Image -->
+        <div class="hero-background"></div>
+        
+        <!-- Dark Gradient Overlay -->
+        <div class="hero-overlay"></div>
+        
+        <!-- Content -->
+        <div class="hero-content">
+            <div class="hero-text fade-in" id="title-section" style="line-height: 1.1;">
+                <p class="about-label" data-testid="text-about-label">About</p>
+                <h1 class="main-heading" data-testid="text-main-heading">TSEC Students' Council</h1>
+            </div>
+            
+            <div class="hero-text fade-in" id="description-section">
+                <p class="description" data-testid="text-description">
+                    The TSEC Students' Council is the voice of the student community, committed to fostering <span class="highlight">growth</span>, <span class="highlight">inclusivity</span>, and <span class="highlight">innovation</span>. It brings together diverse talents and creates a platform for students to express themselves, lead initiatives, and contribute to the vibrant culture of TSEC.
+                </p>
+            </div>
+            
+            <div class="hero-text fade-in" id="empowered-heading-section">
+                <h2 class="empowered-heading" data-testid="text-empowered-heading">Get Empowered</h2>
+            </div>
+            
+            <div class="hero-text fade-in" id="empowered-description-section">
+                <p class="empowered-description" data-testid="text-empowered-description">
+                    We provide a dynamic platform for students to showcase their abilities, share ideas, and make their voices heard. More than just a council, it's a family that <span class="highlight">empowers</span> every student to be part of a larger narrative.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <footer style="padding:16px 0; border-top:1px solid rgba(255,255,255,.08); color:#9fb0b7; text-align:center">
+        <div style="max-width:1200px; margin:0 auto; padding:0 1rem; box-sizing:border-box">
+            <p style="margin:0">&copy; <span id="year"></span> TSEC Student Council. All rights reserved.</p>
+        </div>
+    </footer>
+    <script>(function(){var y=document.getElementById('year');if(y)y.textContent=new Date().getFullYear();})();</script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set up animation timing
+            const elements = [
+                { id: 'title-section', delay: 0 },
+                { id: 'description-section', delay: 500 },
+                { id: 'empowered-heading-section', delay: 1000 },
+                { id: 'empowered-description-section', delay: 1500 }
+            ];
+            
+            // Function to make elements visible with delay
+            function animateElements() {
+                elements.forEach(element => {
+                    setTimeout(() => {
+                        const el = document.getElementById(element.id);
+                        if (el) {
+                            el.classList.add('visible');
+                        }
+                    }, element.delay);
+                });
+            }
+            
+            // Start animations
+            animateElements();
+        });
+    </script>
+</body>
+</html>
